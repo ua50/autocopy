@@ -22,12 +22,12 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyCompany("ODIZH")]
 [assembly: System.Reflection.AssemblyProduct("AutoCopy © 2026 ODIZH")]
 [assembly: System.Reflection.AssemblyCopyright("© 2026 ODIZH. Ліцензія MIT.")]
-[assembly: System.Reflection.AssemblyVersion("1.8.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.8.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.8.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.8.1.0")]
 
 static class Program
 {
-    public const string Version = "1.8.0";
+    public const string Version = "1.8.1";
     public const string HomePage = "https://github.com/ua50/autocopy";
 
     [STAThread]
@@ -57,11 +57,12 @@ class Settings
     public List<string> Parked = new List<string>(); // «Виключення»: обмеження знято, ім'я збережене для швидкого повернення
 
     // Програми, де Ctrl+C робить не те, що треба (термінали — переривання, Excel — «бігаючі мурахи»,
-    // KiCad/Paint — копіює об'єкти/картинку, віддалені столи — шле Ctrl+C на інший ПК).
+    // KiCad/Paint — копіює об'єкти/картинку, віддалені столи — шле Ctrl+C на інший ПК,
+    // foobar2000 — подвійний клік/перетягування в плейлисті копіює треки).
     public static readonly string[] Defaults = {
         "explorer", "WindowsTerminal", "OpenConsole", "conhost", "cmd", "powershell", "pwsh",
         "mintty", "putty", "EXCEL", "mspaint", "kicad", "pcbnew", "eeschema",
-        "AnyDesk", "mstsc", "vmconnect"
+        "AnyDesk", "mstsc", "vmconnect", "foobar2000"
     };
 
     static string FilePath
