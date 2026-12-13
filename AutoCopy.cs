@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Media;
 using System.Net;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -22,12 +23,12 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyCompany("ODIZH")]
 [assembly: System.Reflection.AssemblyProduct("AutoCopy © 2026 ODIZH")]
 [assembly: System.Reflection.AssemblyCopyright("© 2026 ODIZH. Ліцензія MIT.")]
-[assembly: System.Reflection.AssemblyVersion("1.8.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.8.1.0")]
+[assembly: System.Reflection.AssemblyVersion("1.8.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.8.2.0")]
 
 static class Program
 {
-    public const string Version = "1.8.1";
+    public const string Version = "1.8.2";
     public const string HomePage = "https://github.com/ua50/autocopy";
 
     [STAThread]
@@ -192,7 +193,9 @@ class AutoCopyApp : ApplicationContext
 
         BuildMenu();
         tray.Visible = true;
-        tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) SetEnabled(!cfg.Enabled); };
+        // NotifyIcon opens its menu only on right click; the private method also handles focus, so the menu closes on an outside click
+        var showMenu = typeof(NotifyIcon).GetMethod("ShowContextMenu", BindingFlags.Instance | BindingFlags.NonPublic);
+        tray.MouseUp += (s, e) => { if (e.Button == MouseButtons.Left) showMenu.Invoke(tray, null); };
         UpdateTray();
 
         // журнал буфера: вимикаємо при старті і перевіряємо раз на 10 хв (раптом Windows/оновлення увімкне знову)
@@ -426,7 +429,7 @@ class AutoCopyApp : ApplicationContext
         miAutostart.Checked = Autostart.IsOn();
         miRightPanel.Checked = cfg.RightPanel;
         tray.Icon = cfg.Enabled ? iconOn : iconOff;
-        tray.Text = cfg.Enabled ? "AutoCopy © 2026 ODIZH — увімкнено (клік — вимкнути)" : "AutoCopy © 2026 ODIZH — вимкнено (клік — увімкнути)";
+        tray.Text = cfg.Enabled ? "AutoCopy © 2026 ODIZH — увімкнено" : "AutoCopy © 2026 ODIZH — вимкнено";
     }
 
     void SetEnabled(bool on)
